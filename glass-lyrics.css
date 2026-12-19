@@ -1,0 +1,42 @@
+[class*="SyncLyrics_root__"], [class*="SyncLyricsScroller_root__"], [class*="SyncLyricsLoader_root__"], [class*="FullscreenPlayerDesktopContent_syncLyrics__"] { opacity: 0 !important; transition: none !important; pointer-events: none !important; }
+#glass-lyrics-stage {
+  position: fixed; inset: 0 0 0 auto; max-width: 48vw; overflow: hidden; pointer-events: none;
+  z-index: 2147483647; isolation: isolate;
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  padding-bottom: 27vh;
+  mask-image: linear-gradient(to right, transparent, #0002 3%, #0009 7%, black 12%);
+}
+#glass-lyrics-stage > div {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .34em .29em;
+  margin: .2em 6% .2em 15%;
+  font: 900 min(7.7cqw, 8vh, 84px)/1.12 "Segoe UI Black", "Arial Black", Arial, sans-serif;
+  font-kerning: normal;
+  letter-spacing: -.006em;
+  color: #fff9ec;
+}
+#glass-lyrics-stage > div > span {
+  display: block !important;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#glass-lyrics-stage > div > span[hidden] { visibility: hidden; }
+
+#glass-lyrics-stage > div > span > b {
+  display: block;
+  font: inherit;
+  letter-spacing: inherit;
+  color: white;
+  filter: url("#glass-lyrics-lens");
+}
+@media (forced-colors: active) {
+  #glass-lyrics-stage > div > span > b { color: CanvasText; filter: none; }
+}

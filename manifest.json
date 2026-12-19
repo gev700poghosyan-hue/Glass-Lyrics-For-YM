@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Glass Lyrics",
+  "version": "0.2.9",
+  "description": "Falling words for synchronized lyrics on Yandex Music.",
+  "content_scripts": [
+    {
+      "run_at": "document_start", "matches": [
+        "https://music.yandex.ru/*",
+        "https://music.yandex.com/*",
+        "https://music.yandex.kz/*",
+        "https://music.yandex.by/*",
+        "https://music.yandex.uz/*"
+      ],
+      "css": [
+        "glass-lyrics.css"
+      ],
+      "js": [
+        "glass-lyrics.js"
+      ]
+    }
+  ]
+}
